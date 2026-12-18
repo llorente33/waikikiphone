@@ -30,13 +30,13 @@ def add_product(product: Product):
     products.append(product)
     return "Product successfully created"
 
-# @app.put("/products/{id}")
-# def update_product(id: int, product: Product):
-#     for i in range (len(products)):
-#         if products[i].id == id:
-#             products[i] = product
-#             return f'Product {id} successfully updated'
-#     raise HTTPException(status_code=404, detail="Product not found")
+@app.put("/products/{id}")
+def update_product(id: int, product: Product):
+    for i in range (len(products)):
+        if products[i].id == id:
+            products[i] = product
+            return f'Product {id} successfully updated'
+    raise HTTPException(status_code=404, detail="Product not found")
 
 @app.delete("/products/{id}")
 def delete_product(id: int):

@@ -34,6 +34,16 @@ def test_create_product():
     assert response.status_code == 201
     assert {"messsage": "Product successfully created"}
 
+def test_update_existing_product():
+    response = client_app.put("/products/3", json={"id": 3, "name": "WaikikiPhone Air", "description":"Light as a feather", "price":999, "quantity": 500})
+    assert response.status_code == 200
+    assert {"message": "Product 3 successfully updated"}
+
+def test_update_unexisting_product():
+    response = client_app.put("/products/17", json={"id": 17, "name": "WaikikiPhone 17e", "description": "Built to last", "price": 699, "quantity": 300})
+    assert response.status_code == 404
+    assert {"message": "Product not found"}
+
 def test_delete_existing_product():
     response = client_app.delete("/products/4")
     assert response.status_code == 200
